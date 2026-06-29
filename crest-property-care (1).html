@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crest Property Care — Lawn, Snow & Power Washing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #152436;
+    --navy-light: #1E3148;
+    --blue: #1565C0;
+    --blue-bright: #1976D2;
+    --frost: #E8F1F8;
+    --ice: #F4F8FC;
+    --slate: #4A6278;
+    --muted: #7A92A8;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(13,27,42,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo svg { width: 32px; height: 32px; }
+
+  .nav-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-wordmark span {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue) !important;
+    color: var(--white) !important;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 500 !important;
+  }
+
+  .nav-cta:hover { background: var(--blue-bright) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 2rem 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(21,101,192,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(21,101,192,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1.5px;
+    background: var(--blue-bright);
+  }
+
+  .hero-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .hero-headline .blue { color: var(--blue-bright); }
+  .hero-headline .outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--blue-bright); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.35); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--ice);
+    padding: 6rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--slate);
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .service-card:hover { background: var(--frost); }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.875rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-note {
+    font-size: 0.75rem;
+    color: var(--blue);
+    font-weight: 500;
+    padding: 6px 10px;
+    background: rgba(21,101,192,0.08);
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    background: var(--white);
+    padding: 6rem 2rem;
+  }
+
+  .pricing-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+    border-bottom: 1.5px solid var(--border-light);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--slate);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1.5px;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pkg-card {
+    border: 1.5px solid var(--border-light);
+    border-radius: 14px;
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .pkg-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+  .pkg-card.popular {
+    border-color: var(--blue);
+    background: rgba(21,101,192,0.03);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .pkg-size {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+
+  .pkg-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .pkg-desc {
+    font-size: 0.8rem;
+    color: var(--slate);
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .pkg-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .pkg-price span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .pkg-include {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #2e7d32;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pkg-include.extra { color: var(--slate); }
+
+  .addons-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .addon-chip {
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .addon-chip-name { font-size: 0.8rem; color: var(--navy); font-weight: 500; }
+  .addon-chip-price { font-size: 0.9rem; font-weight: 600; color: var(--blue); }
+
+  .snow-note {
+    margin-top: 1rem;
+    padding: 12px 16px;
+    background: rgba(21,101,192,0.06);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  /* calculator */
+  .calc-box {
+    background: var(--ice);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .calc-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 1.25rem;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .calc-row label { font-size: 0.8rem; color: var(--slate); min-width: 100px; }
+
+  .calc-row input[type=range] {
+    flex: 1;
+    height: 4px;
+    accent-color: var(--blue);
+  }
+
+  .calc-row input[type=number] {
+    width: 120px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .calc-row input[type=number]:focus { border-color: var(--blue); }
+
+  .calc-sqft-display {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .calc-result {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 0.5rem;
+  }
+
+  .calc-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .calc-breakdown {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .calc-breakdown strong { color: var(--navy); }
+
+  /* ── WHY US ── */
+  .why {
+    background: var(--navy);
+    padding: 6rem 2rem;
+  }
+
+  .why .section-title { color: var(--white); }
+  .why .section-sub { color: var(--muted); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .why-card {
+    background: var(--navy-mid);
+    padding: 2rem;
+  }
+
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(21,101,192,0.35);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .why-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--ice);
+    padding: 6rem 2rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .hero-headline { font-size: 3.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border-light);
+  }
+
+  .form-row { margin-bottom: 1rem; }
+
+  .form-row label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--slate);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus { border-color: var(--blue); }
+
+  .form-row textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--navy-light); }
+
+  .contact-info-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .contact-info-sub {
+    font-size: 0.875rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .contact-detail-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--navy);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-icon svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .contact-detail-label { font-size: 0.7rem; color: var(--muted); }
+  .contact-detail-val { font-size: 0.9rem; font-weight: 500; color: var(--navy); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── LOGO SVG INLINE ── */
+  .logo-mark circle { fill: none; stroke: currentColor; stroke-width: 2.5; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="44" cy="44" r="40" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+      <polygon points="44,10 74,66 44,53 14,66" fill="#1976D2"/>
+      <polygon points="28,38 44,10 60,38 44,53" fill="white" opacity="0.95"/>
+      <polygon points="44,10 53,28 44,35 35,28" fill="#1565C0" opacity="0.85"/>
+    </svg>
+    <div class="nav-wordmark">
+      CREST
+      <span>PROPERTY CARE</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#why">Why us</a></li>
+    <li><a href="#contact" class="nav-cta">Get a quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Based in Grand Rapids, MI</p>
+    <h1 class="hero-headline">
+      YOUR PROPERTY.<br>
+      <span class="blue">HANDLED.</span>
+    </h1>
+    <p class="hero-sub">Lawn care, snow removal, and power washing done right — by people who actually care about the work.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a free quote</a>
+      <a href="#pricing" class="btn-ghost">See pricing</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">5 AM</div>
+        <div class="stat-label">Snow cleared before you wake up</div>
+      </div>
+      <div>
+        <div class="stat-val">$25</div>
+        <div class="stat-label">Snow removal starting at</div>
+      </div>
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">Services, one crew</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-eyebrow">What we do</p>
+    <h2 class="section-title">Three services.<br>One reliable team.</h2>
+    <p class="section-sub">We handle your lawn all summer, your driveway all winter, and deep-clean your surfaces on demand.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v6M8 4c0 4 4 6 4 10M16 4c0 4-4 6-4 10M6 18h12M5 22h14"/></svg>
+        </div>
+        <div class="service-name">Lawn Care</div>
+        <p class="service-desc">Mowing, trimming, and edging to keep your yard sharp all season. We show up on schedule so you never have to think about it.</p>
+        <span class="service-note">Free edging on packages $35+</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="service-name">Snow Removal</div>
+        <p class="service-desc">We're out by 5 AM so your driveway and walkways are clear before school or work. Add ice breaking and salt treatment for full winter coverage.</p>
+        <span class="service-note">Early morning — you'll never dig out</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="service-name">Power Washing</div>
+        <p class="service-desc">Driveways, walkways, stoops, and full exteriors blasted clean. Priced by the square foot — pay for exactly what you need.</p>
+        <span class="service-note">Driveways, walkways & patios only — no house siding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-eyebrow">Pricing</p>
+    <h2 class="section-title">Clear prices.<br>No surprises.</h2>
+    <p class="section-sub">Straightforward packages for every property size. Addons available for snow removal.</p>
+
+    <div class="pricing-tabs">
+      <button class="tab-btn active" onclick="showTab('snow')">Snow removal</button>
+      <button class="tab-btn" onclick="showTab('lawn')">Lawn care</button>
+      <button class="tab-btn" onclick="showTab('power')">Power washing</button>
+    </div>
+
+    <!-- SNOW -->
+    <div class="tab-panel active" id="tab-snow">
+      <div class="snow-note">We start around <strong>5 AM</strong> on snow days to make sure your driveway and walkways are cleared before you leave for work or school. You'll never have to dig out yourself.</div>
+      <div class="pkg-grid" style="margin-top:1.5rem">
+        <div class="pkg-card">
+          <div class="pkg-size">Small</div>
+          <div class="pkg-name">Small package</div>
+          <div class="pkg-desc">Small driveway + sidewalk</div>
+          <div class="pkg-price">$25<span> /visit</span></div>
+        </div>
+        <div class="pkg-card popular">
+          <div class="popular-badge">Most popular</div>
+          <div class="pkg-size">Medium</div>
+          <div class="pkg-name">Medium package</div>
+          <div class="pkg-desc">Medium driveway + sidewalk</div>
+          <div class="pkg-price">$35<span> /visit</span></div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-size">Large</div>
+          <div class="pkg-name">Large package</div>
+          <div class="pkg-desc">Large driveway + sidewalk</div>
+          <div class="pkg-price">$40<span> /visit</span></div>
+        </div>
+      </div>
+      <div class="addons-row">
+        <div class="addon-chip"><span class="addon-chip-name">Ice breaking</span><span class="addon-chip-price">+$7</span></div>
+        <div class="addon-chip"><span class="addon-chip-name">Salt treatment</span><span class="addon-chip-price">+$5</span></div>
+        <div class="addon-chip"><span class="addon-chip-name">Ice breaking + salt</span><span class="addon-chip-price">+$10</span></div>
+      </div>
+    </div>
+
+    <!-- LAWN -->
+    <div class="tab-panel" id="tab-lawn">
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div class="pkg-size">Small</div>
+          <div class="pkg-name">Small yard</div>
+          <div class="pkg-desc">Up to ~3,000 sq ft</div>
+          <div class="pkg-price">$25<span> /cut</span></div>
+          <div class="pkg-include extra">+ Edging available for $10</div>
+        </div>
+        <div class="pkg-card popular">
+          <div class="popular-badge">Most popular</div>
+          <div class="pkg-size">Medium</div>
+          <div class="pkg-name">Medium yard</div>
+          <div class="pkg-desc">3,000 – 6,000 sq ft</div>
+          <div class="pkg-price">$40<span> /cut</span></div>
+          <div class="pkg-include">✓ Free edging included</div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-size">Large</div>
+          <div class="pkg-name">Large yard</div>
+          <div class="pkg-desc">6,000+ sq ft</div>
+          <div class="pkg-price">$55<span> /cut</span></div>
+          <div class="pkg-include">✓ Free edging included</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POWER WASH -->
+    <div class="tab-panel" id="tab-power">
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div class="pkg-size">Small</div>
+          <div class="pkg-name">Walkway / stoop</div>
+          <div class="pkg-desc">Up to 200 sq ft</div>
+          <div class="pkg-price">$90<span> /job</span></div>
+        </div>
+        <div class="pkg-card popular">
+          <div class="popular-badge">Most popular</div>
+          <div class="pkg-size">Medium</div>
+          <div class="pkg-name">Driveway</div>
+          <div class="pkg-desc">200 – 600 sq ft</div>
+          <div class="pkg-price">$180<span> /job</span></div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-size">Large</div>
+          <div class="pkg-name">Full hardscape</div>
+          <div class="pkg-desc">Driveway + walkways + patio</div>
+          <div class="pkg-price">$315<span> /job</span></div>
+        </div>
+      </div>
+      <div class="snow-note" style="margin-top:1rem">We power wash <strong>driveways, walkways, patios, stoops, and other hard surfaces</strong> — we do not wash house siding or exteriors. Not sure if your job qualifies? Just ask.</div>
+      <div class="calc-box">
+        <div class="calc-label">Custom estimate — $0.45 / sq ft</div>
+        <div class="calc-row">
+          <label>Slide to size</label>
+          <input type="range" min="50" max="2000" step="10" value="400" id="sqft-slider" oninput="syncSlider()">
+          <span class="calc-sqft-display" id="sqft-display">400 sq ft</span>
+        </div>
+        <div class="calc-row">
+          <label>Type exact size</label>
+          <input type="number" id="sqft-typed" placeholder="e.g. 750" min="1" max="9999" oninput="syncTyped()">
+        </div>
+        <div class="calc-result">
+          <div class="calc-amount" id="calc-amount">$180</div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--slate);font-weight:500">estimated total</div>
+            <div class="calc-breakdown" id="calc-breakdown"><strong>400</strong> sq ft × <strong>$0.45</strong> = <strong>$180.00</strong></div>
+          </div>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:10px">Final price confirmed on-site. This calculator is an estimate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <p class="section-eyebrow" style="color:var(--blue-bright)">Why Crest</p>
+    <h2 class="section-title">We take this seriously.</h2>
+    <p class="section-sub">We're not a big faceless company. We're two guys who show up, do the work right, and treat your property like it's our own.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">We show up early</div>
+        <p class="why-desc">On snow days we're out around 5 AM — before your commute, before your school run. You wake up to a clear driveway.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Transparent pricing</div>
+        <p class="why-desc">What you see is what you pay. No hidden fees, no bait-and-switch. Every service is a flat rate or priced by the square foot.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">Local and reliable</div>
+        <p class="why-desc">We're based in Grand Rapids and serve the surrounding area. We're not disappearing after one season — we're building something here and that means taking care of our neighbors.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">All three services</div>
+        <p class="why-desc">One company for lawn, snow, and power washing means less hassle for you. One call, one crew, all year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow">Get in touch</p>
+        <div class="contact-info-title">Get a free quote</div>
+        <p class="contact-info-sub">Fill out the form and we'll get back to you with a price. No obligation, no pressure — just honest numbers.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Phone / text</div>
+            <div class="contact-detail-val">Available on request</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Service area</div>
+            <div class="contact-detail-val">Grand Rapids, MI & surrounding areas</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Response time</div>
+            <div class="contact-detail-val">Usually within 24 hours</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <label>Your name</label>
+          <input type="text" id="f-name" placeholder="Jane Smith">
+        </div>
+        <div class="form-row">
+          <label>Phone or email</label>
+          <input type="text" id="f-contact" placeholder="Best way to reach you">
+        </div>
+        <div class="form-row">
+          <label>Service needed</label>
+          <select id="f-service">
+            <option value="">Select a service...</option>
+            <option>Lawn care</option>
+            <option>Snow removal</option>
+            <option>Power washing</option>
+            <option>Multiple services</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Property size / details</label>
+          <textarea id="f-details" placeholder="Small yard, medium driveway, 2-car garage... anything helps us quote accurately"></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Send quote request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">CREST PROPERTY CARE</div>
+  <div class="footer-copy">Lawn · Snow · Power Washing — Built with pride.</div>
+</footer>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const RATE = 0.45;
+
+  function updateCalc(sqft) {
+    const n = parseInt(sqft) || 0;
+    const price = n * RATE;
+    document.getElementById('calc-amount').textContent = '$' + Math.round(price);
+    document.getElementById('calc-breakdown').innerHTML =
+      '<strong>' + n + '</strong> sq ft × <strong>$' + RATE.toFixed(2) + '</strong> = <strong>$' + price.toFixed(2) + '</strong>';
+    document.getElementById('sqft-display').textContent = n + ' sq ft';
+  }
+
+  function syncSlider() {
+    const v = document.getElementById('sqft-slider').value;
+    document.getElementById('sqft-typed').value = v;
+    updateCalc(v);
+  }
+
+  function syncTyped() {
+    const v = parseInt(document.getElementById('sqft-typed').value) || 0;
+    const clamped = Math.min(Math.max(v, 50), 2000);
+    document.getElementById('sqft-slider').value = clamped;
+    updateCalc(v);
+  }
+
+  function handleSubmit(btn) {
+    const name = document.getElementById('f-name').value.trim();
+    const contact = document.getElementById('f-contact').value.trim();
+    const service = document.getElementById('f-service').value;
+    const details = document.getElementById('f-details').value.trim();
+
+    if (!name || !contact) {
+      alert('Please fill in your name and contact info.');
+      return;
+    }
+
+    const subject = encodeURIComponent('Crest Property Care — Quote Request from ' + (name || 'a customer'));
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Contact: ' + contact + '\n' +
+      'Service: ' + (service || 'Not specified') + '\n\n' +
+      'Details:\n' + (details || 'None provided')
+    );
+
+    window.location.href = 'mailto:striviooutreach@gmail.com?subject=' + subject + '&body=' + body;
+
+    btn.textContent = "Opening your email app...";
+    btn.style.background = '#2e7d32';
+    setTimeout(() => {
+      btn.textContent = 'Send quote request';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+</script>
+</body>
+</html>
